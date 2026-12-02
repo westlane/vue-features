@@ -1,0 +1,35 @@
+name: Publish
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: yarn
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: yarn install --frozen-lockfile
+      - run: yarn run check
+      - name: Publish to npmjs.org
+        run: |
+          spec="$(node -p "const p=require('./package.json'); p.name+'@'+p.version")"
+          if npm view "$spec" version >/dev/null 2>&1; then
+            echo "$spec already on npmjs.org"
+          else
+            npm publish --ignore-scripts
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
