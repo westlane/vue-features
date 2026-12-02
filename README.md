@@ -8,15 +8,15 @@ Three roles:
 | --- | --- |
 | **Widget** | `useFeatureRuntime` / `createEntitledFeature` inside the feature |
 | **Host** | entitle → load → mount list → bus lifecycle |
-| **Lab** | `@westlane/vue-features/dev` (+ optional `./lab-vite`) |
+| **Lab** | `vue-features/dev` (+ optional `./lab-vite`) |
 
 
 ## Install
 
 ```bash
-yarn add @westlane/vue-features
+yarn add vue-features
 #or
-npm install @westlane/vue-features
+npm install vue-features
 ```
 
 Peer: `vue ^3.5`
@@ -28,7 +28,7 @@ Peer: `vue ^3.5`
 ### Entitled SFC
 
 ```ts
-import { createEntitledFeature, createLazyNamedExport } from "@westlane/vue-features";
+import { createEntitledFeature, createLazyNamedExport } from "vue-features";
 
 const Vote = createEntitledFeature({
   loader: () => import("./VotePanel.vue"),
@@ -43,7 +43,7 @@ const Vote = createEntitledFeature({
 ### Custom elements
 
 ```ts
-import { loadFeatureElements } from "@westlane/vue-features";
+import { loadFeatureElements } from "vue-features";
 
 await loadFeatureElements(
   [{ key: "vote", tag: "app-vote", load: () => import("./vote.ce") }],
@@ -55,7 +55,7 @@ await loadFeatureElements(
 ### Widget runtime
 
 ```ts
-import { useFeatureRuntime } from "@westlane/vue-features";
+import { useFeatureRuntime } from "vue-features";
 
 const { spec, hostContext, reportReady, emitSignal } = useFeatureRuntime(props);
 ```
@@ -64,7 +64,7 @@ const { spec, hostContext, reportReady, emitSignal } = useFeatureRuntime(props);
 ### Lab host
 
 ```ts
-import { mountDevFeatureHost } from "@westlane/vue-features/dev";
+import { mountDevFeatureHost } from "vue-features/dev";
 
 mountDevFeatureHost(VoteCE, {
   tag: "app-vote",
@@ -85,7 +85,7 @@ Runnable demo (`examples/vue-vite`): `yarn demo` — entitled Vote with Tailwind
 ### Allowlisted registry
 
 ```ts
-import { createFeatureRegistry, defineFeatureEntry } from "@westlane/vue-features";
+import { createFeatureRegistry, defineFeatureEntry } from "vue-features";
 
 const registry = createFeatureRegistry([
   {
@@ -116,7 +116,7 @@ import {
   useFeatureMountLifecycle,
   useFeatureLaunchSnapshots,
   useResolvedFeatureMounts,
-} from "@westlane/vue-features";
+} from "vue-features";
 ```
 
 Hosts that must not statically import feature packages use {@link createLazyNamedExport}. CE layout hosts resolve entitled mounts with {@link useResolvedFeatureMounts}.
@@ -145,7 +145,7 @@ const canExport = useFeatureEntitled({ feature: "geo_export" }, featureHas);
 ### Vite lab config
 
 ```ts
-import { createFeatureLabViteConfig } from "@westlane/vue-features/lab-vite";
+import { createFeatureLabViteConfig } from "vue-features/lab-vite";
 ```
 
 

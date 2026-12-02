@@ -1,5 +1,5 @@
 {
-  "name": "@westlane/vue-features",
+  "name": "vue-features",
   "version": "0.1.1",
   "description": "Entitled Vue feature mounts — lazy load, custom elements, launch-once lifecycle",
   "type": "module",

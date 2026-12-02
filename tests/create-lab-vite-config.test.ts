@@ -6,11 +6,11 @@ describe('createFeatureLabViteConfig', () => {
     const config = createFeatureLabViteConfig({
       root: '/tmp/lab',
       ceEntry: '/tmp/lab/ce.ts',
-      ceAlias: '@fieldwise/feature-chart/ce',
+      ceAlias: '@my-org/feature-chart/ce',
       port: 5182,
       aliases: {
-        '@westlane/vue-features': '/tmp/vue-features/index.ts',
-        '@westlane/vue-features/dev': '/tmp/vue-features/dev/index.ts',
+        'vue-features': '/tmp/vue-features/index.ts',
+        'vue-features/dev': '/tmp/vue-features/dev/index.ts',
       },
     })
 
@@ -19,8 +19,8 @@ describe('createFeatureLabViteConfig', () => {
     if (!Array.isArray(alias)) return
 
     const finds = alias.map((row) => ('find' in row ? String(row.find) : ''))
-    const rootIdx = finds.indexOf('@westlane/vue-features')
-    const devIdx = finds.indexOf('@westlane/vue-features/dev')
+    const rootIdx = finds.indexOf('vue-features')
+    const devIdx = finds.indexOf('vue-features/dev')
     expect(devIdx).toBeGreaterThanOrEqual(0)
     expect(rootIdx).toBeGreaterThanOrEqual(0)
     expect(devIdx).toBeLessThan(rootIdx)
