@@ -104,6 +104,6 @@
   "packageManager": "yarn@1.22.22",
   "publishConfig": {
     "access": "public",
-    "registry": "https://npm.pkg.github.com"
+    "provenance": true
   }
 }

@@ -1,0 +1,49 @@
+name: Publish
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: yarn
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: yarn install --frozen-lockfile
+      - run: yarn run check
+      - name: Read package version
+        id: pkg
+        run: echo "spec=$(node -p "const p=require('./package.json'); p.name+'@'+p.version")" >> "$GITHUB_OUTPUT"
+      - name: Publish to npmjs.org
+        run: |
+          if npm view "${{ steps.pkg.outputs.spec }}" version >/dev/null 2>&1; then
+            echo "${{ steps.pkg.outputs.spec }} already on npmjs.org"
+          else
+            npm publish --ignore-scripts
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # Consumers route the whole @westlane scope to GitHub Packages, so keep publishing there too.
+      - name: Publish to GitHub Packages
+        run: |
+          echo "//npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}" >> "$NPM_CONFIG_USERCONFIG"
+          if npm view "${{ steps.pkg.outputs.spec }}" version --registry https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "${{ steps.pkg.outputs.spec }} already on GitHub Packages"
+          else
+            npm publish --ignore-scripts --provenance=false --registry https://npm.pkg.github.com
+          fi
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
